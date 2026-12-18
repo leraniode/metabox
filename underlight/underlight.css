@@ -14,11 +14,11 @@
   --ul-d1: 120ms;
   --ul-d2: 200ms;
   --ul-d3: 320ms;
-  --ul-display: "Maple Mono", "IBM Plex Mono", ui-monospace, monospace;
-  --ul-mono: "Maple Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --ul-display: "Chakra Petch", "IBM Plex Mono", ui-monospace, monospace;
+  --ul-mono: "IBM Plex Mono", ui-monospace, monospace;
   --ul-body: "IBM Plex Sans", system-ui, sans-serif;
   --ul-code: "Maple Mono", "IBM Plex Mono", ui-monospace, monospace;
-  --ul-cut: calc(100vw * 3 / 7);
+  --ul-cut: min(48vw, 720px);
   --ul-step: 0.75;
   --ul-open: 1;
   --ul-lit: 1;
@@ -28,6 +28,9 @@
   --ul-sx: calc((11vw - var(--ul-cut)) / 2 - 5vw);
   --ul-r: 4px;
   --ul-p: 0;
+  --ul-tail: 0;
+  --ul-tail-len: 0px;
+  --ul-lv: 0;
   --ul-m: 1;
   --ul-n: 1;
   --ul-tex: url("../assets/grain.webp");
@@ -97,7 +100,7 @@ body {
   overflow-x: hidden;
 }
 .ul-space {
-  height: calc(var(--ul-n) * var(--ul-step) * 100vh + 100vh);
+  height: calc(var(--ul-n) * var(--ul-step) * 100vh + 100vh + var(--ul-tail-len));
 }
 p {
   margin: 0;
@@ -194,28 +197,16 @@ p {
 .ul-stage {
   position: fixed;
   z-index: 2;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: var(--ul-cut);
+  top: calc(7vh + var(--ul-dy, 0px));
+  height: calc(86vh + var(--ul-dh, 0px));
+  left: calc(76px + var(--ul-dx, 0px));
+  width: calc(var(--ul-cut) - 76px + var(--ul-dw, 0px));
   overflow: hidden;
-  clip-path: inset(0 0 0 calc((1 - var(--ul-open, 1)) * 100%));
+  border-radius: 10px;
+  clip-path: inset(0 0 0 calc((1 - var(--ul-open, 1)) * 100%) round 10px);
+  transform: translateY(calc(var(--ul-tail, 0) * -1px));
   background: linear-gradient(270deg, var(--ul-duet-a) 20%, var(--ul-duet-b))
     calc(var(--ul-p) * 100%) 0/220% 100%;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent calc((1 - var(--ul-open, 1)) * 100% - 28px),
-    #000 calc((1 - var(--ul-open, 1)) * 100%),
-    #000 calc(100% - 24px),
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent calc((1 - var(--ul-open, 1)) * 100% - 28px),
-    #000 calc((1 - var(--ul-open, 1)) * 100%),
-    #000 calc(100% - 24px),
-    transparent
-  );
 }
 .ul-stage::before {
   content: "";
@@ -231,12 +222,21 @@ p {
   position: absolute;
   z-index: 0;
   inset: 0;
+  box-sizing: border-box;
+  padding: 26px;
   pointer-events: none;
   background: radial-gradient(circle, var(--ul-dark) 0 1.4px, transparent 1.9px)
     0 0/12px 12px;
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(40deg, #fff, transparent 55%);
-  mask-image: linear-gradient(40deg, #fff, transparent 55%);
+  opacity: 0.8;
+  /* dots live only in the margin ring, never under what is shown on the stage */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 .ul-exhibit {
   position: absolute;
@@ -245,7 +245,7 @@ p {
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  padding: 10vh 3.4vw;
+  padding: clamp(24px, 5vh, 44px);
   z-index: 1;
   opacity: 0;
   filter: blur(12px);
@@ -278,11 +278,14 @@ p {
   top: calc(10vh * (1 - var(--ul-screen, 0)));
   bottom: calc(10vh * (1 - var(--ul-screen, 0)));
   left: calc(
-    (104px + var(--ul-open, 1) * (var(--ul-cut) + 5vw - 104px)) *
+    (104px + var(--ul-open, 1) * (var(--ul-slx, calc(var(--ul-cut) + 5vw)) - 104px)) *
       (1 - var(--ul-screen, 0))
   );
-  right: calc(6vw * (1 - var(--ul-screen, 0)));
+  right: calc(
+    (6vw + var(--ul-open, 1) * (var(--ul-srx, 6vw) - 6vw)) * (1 - var(--ul-screen, 0))
+  );
   container-type: inline-size;
+  transform: translateY(calc(var(--ul-tail, 0) * -1px));
 }
 .ul-scene {
   position: absolute;
@@ -760,14 +763,7 @@ body[data-layers] .ul-crown {
   outline: 1px solid var(--ul-pri);
   outline-offset: 4px;
 }
-body[data-ul-state="cut"] .ul-nav a {
-  color: rgba(2, 2, 2, 0.8);
-}
-body[data-ul-state="cut"] .ul-nav a:hover,
-body[data-ul-state="cut"] .ul-nav a[aria-current] {
-  color: var(--ul-dark);
-  border-left-color: var(--ul-dark);
-}
+/* the nav now sits on the plate beside the stage slab, so it keeps its normal colours in every state */
 .ul-rail {
   opacity: var(--ul-rail, 1);
   position: fixed;
@@ -956,6 +952,42 @@ body[data-layers] .ul-stage {
   }
 }
 /* mobile: the cut is a card that grows to take over the top half and returns to a card. The nav is a thin drawer, dragged in from the left. Light rises from the bottom */
+/* REVEAL: content that appears as scrolling continues through a scene's hold (data-hold on the scene).
+   Give each item data-reveal and an optional --i for stagger. --ul-r runs 0 to 1 on the scene. */
+[data-reveal] {
+  --ul-ri: clamp(0, calc(var(--ul-r, 0) * 3 - var(--i, 0)), 1);
+  opacity: var(--ul-ri);
+  transform: translateY(calc((1 - var(--ul-ri)) * 16px));
+  filter: blur(calc((1 - var(--ul-ri)) * 8px));
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/* ENDCAP: a card on the corner-flow background, reached by plain document scrolling after the last scene */
+.ul-endcap {
+  --ul-end-b: 3vh;
+  position: fixed;
+  z-index: 3;
+  left: 76px;
+  right: 6vw;
+  bottom: var(--ul-end-b);
+  min-height: 46svh;
+  max-height: 78svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(14px, 2.6vh, 26px);
+  padding: clamp(20px, 4vh, 40px) clamp(22px, 3vw, 44px);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--ul-line);
+  background: #020202 url("../designs/corner_flow.svg") center top / cover no-repeat;
+  transform: translateY(calc(100% + var(--ul-end-b) - var(--ul-tail, 0) * 1px));
+}
 @media (max-width: 760px) {
   body {
     font-size: 15px;
@@ -981,28 +1013,40 @@ body[data-layers] .ul-stage {
     mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.66), #000 62%);
   }
   .ul-stage {
-    left: 0;
-    right: 0;
-    top: 0;
+    left: 5vw;
+    right: 5vw;
+    top: 58px;
     bottom: auto;
     width: auto;
-    height: 46vh;
+    height: 37svh;
     clip-path: inset(
-      calc((1 - var(--ul-open, 1)) * 12vh) calc((1 - var(--ul-open, 1)) * 9vw)
-        calc((1 - var(--ul-open, 1)) * 26vh) calc((1 - var(--ul-open, 1)) * 9vw)
-        round calc((1 - var(--ul-open, 1)) * 14px)
+      calc((1 - var(--ul-open, 1)) * 6vh) calc((1 - var(--ul-open, 1)) * 6vw)
+        calc((1 - var(--ul-open, 1)) * 14vh) calc((1 - var(--ul-open, 1)) * 6vw)
+        round calc(10px + (1 - var(--ul-open, 1)) * 6px)
     );
-    opacity: min(1, calc(var(--ul-open, 1) * 2.4));
-    -webkit-mask-image: none;
-    mask-image: none;
+    /* during a hold the stage leaves the screen upward and the scene rises into its place */
+    transform: translateY(calc(var(--ul-tail, 0) * -1px + var(--ul-lv, 0) * -130%));
+    opacity: calc(min(1, var(--ul-open, 1) * 2.4) * (1 - var(--ul-lv, 0)));
+  }
+  .ul-scene[data-hold] {
+    translate: 0 calc(var(--ul-r, 0) * (-37svh - 14px));
+  }
+  [data-reveal] {
+    filter: none;
   }
   .ul-stage::after {
-    -webkit-mask-image: linear-gradient(0deg, #fff, transparent 70%);
-    mask-image: linear-gradient(0deg, #fff, transparent 70%);
+    padding: 10px;
   }
   .ul-exhibit {
-    padding: calc(52px + 1vh) 7vw 14px;
+    padding: 12px;
     gap: 8px;
+  }
+  .ul-endcap {
+    --ul-end-b: 12px;
+    left: 5vw;
+    right: 5vw;
+    min-height: 0;
+    padding: 18px 5vw 20px;
   }
   .ul-cap {
     font-size: 10px;
@@ -1014,7 +1058,7 @@ body[data-layers] .ul-stage {
     padding: 10px 12px 12px;
   }
   .ul-scenes {
-    top: calc((7vh + var(--ul-open, 1) * 40vh) * (1 - var(--ul-screen, 0)));
+    top: calc((58px + var(--ul-open, 1) * (37svh + 14px)) * (1 - var(--ul-screen, 0)));
     bottom: calc(4vh * (1 - var(--ul-screen, 0)));
     left: calc(5vw * (1 - var(--ul-screen, 0)));
     right: calc(5vw * (1 - var(--ul-screen, 0)));
@@ -1100,5 +1144,452 @@ body[data-layers] .ul-stage {
   }
   .ul-rail {
     display: none;
+  }
+}
+
+/* ===== PAGES ===== */
+.ul-page[hidden] {
+  display: none;
+}
+.ul-scenes {
+  transition:
+    opacity var(--ul-d2) var(--ul-ease),
+    filter var(--ul-d2) var(--ul-ease);
+}
+.ul-stage {
+  transition: filter var(--ul-d2) var(--ul-ease);
+}
+body.ul-swap .ul-scenes {
+  opacity: 0;
+  filter: blur(10px);
+}
+body.ul-swap .ul-stage {
+  opacity: 0 !important;
+  filter: blur(12px);
+}
+
+/* ===== CROWN CHEVRON + CROWNBOX =====
+   A rectangle the width of the crown, levitating under it. What is beneath it is blurred while it is open. */
+.ul-cb {
+  width: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--ul-pri);
+  border: 0;
+  border-right: 1px solid var(--ul-line);
+  cursor: pointer;
+}
+.ul-cb svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: transform var(--ul-d2) var(--ul-ease);
+}
+.ul-cb[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.ul-cb:focus-visible {
+  outline: 2px solid var(--ul-duet-b);
+  outline-offset: -4px;
+}
+.ul-crownbox {
+  position: fixed;
+  z-index: 6;
+  left: 64px;
+  width: calc(100vw - 92px);
+  top: calc(env(safe-area-inset-top, 0px) + 2.2vh + 34px + 10px);
+  max-height: 64vh;
+  overflow: auto;
+  border: 1px solid var(--ul-line);
+  border-radius: 6px;
+  background: rgba(6, 5, 8, 0.88);
+  opacity: 0;
+  transform: translateY(-8px);
+  filter: blur(8px);
+  pointer-events: none;
+  transition:
+    opacity var(--ul-d3) var(--ul-ease),
+    transform var(--ul-d3) var(--ul-ease),
+    filter var(--ul-d3) var(--ul-ease);
+}
+.ul-crownbox[hidden] {
+  display: none;
+}
+body[data-crownbox] .ul-crownbox {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .ul-crownbox {
+    backdrop-filter: blur(18px);
+  }
+}
+body[data-crownbox] .ul-scenes,
+body[data-crownbox] .ul-stage,
+body[data-crownbox] .ul-nav,
+body[data-crownbox] .ul-rail,
+body[data-crownbox] .ul-endcap {
+  filter: blur(8px);
+  transition: filter var(--ul-d3) var(--ul-ease);
+}
+.ul-cbx-in {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding: 22px;
+}
+.ul-cbx-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: 1px solid var(--ul-line);
+  color: var(--ul-pri);
+  font: 500 18px/1 var(--ul-mono);
+  cursor: pointer;
+}
+.ul-cbx-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1px;
+  background: var(--ul-line);
+  margin-right: 44px;
+}
+.ul-cbx-pages a {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 92px;
+  padding: 16px;
+  background: #060508;
+  color: var(--ul-pri);
+  text-decoration: none;
+}
+.ul-cbx-pages a:hover,
+.ul-cbx-pages a:focus-visible {
+  background: #0d0b11;
+  outline: none;
+}
+.ul-cbx-pages a[aria-current] {
+  box-shadow: inset 3px 0 0 var(--ul-duet-b);
+}
+.ul-cbx-pages b {
+  font: 700 18px/1.1 var(--ul-display);
+}
+.ul-cbx-pages span {
+  font: 400 13px/1.45 var(--ul-body);
+  color: #9f9cab;
+}
+.ul-cbx-secs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ul-cbx-secs a {
+  padding: 6px 10px;
+  border: 1px solid var(--ul-line);
+  color: var(--ul-pri);
+  font: 500 12px var(--ul-mono);
+  text-decoration: none;
+}
+.ul-cbx-secs a:hover {
+  border-color: var(--ul-duet-b);
+}
+
+/* ===== MENU, TOAST, COPY ===== */
+.ul-menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 230px;
+  padding: 6px;
+  border: 1px solid var(--ul-line);
+  border-radius: 6px;
+  background: rgba(10, 9, 13, 0.97);
+  font: 500 13px var(--ul-mono);
+}
+.ul-menu button {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ul-pri);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ul-menu button:hover,
+.ul-menu button:focus-visible {
+  background: rgba(216, 214, 220, 0.1);
+  outline: none;
+}
+.ul-menu button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ul-menu button[aria-checked="true"] {
+  color: var(--ul-duet-b);
+}
+.ul-menu button span {
+  color: var(--ul-muted);
+}
+.ul-menu hr {
+  margin: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--ul-line);
+}
+.ul-menu p {
+  margin: 8px 10px 4px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--ul-muted);
+}
+.ul-toast {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--ul-line);
+  background: rgba(10, 9, 13, 0.97);
+  font: 500 13px var(--ul-mono);
+  pointer-events: none;
+  transition:
+    opacity var(--ul-d2) var(--ul-ease),
+    transform var(--ul-d2) var(--ul-ease);
+}
+.ul-toast[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.ul-copy {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 2, 2, 0.7);
+}
+.ul-copy > div {
+  width: min(560px, 92vw);
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--ul-line);
+  border-radius: 6px;
+  background: #0a090d;
+}
+.ul-copy p {
+  margin: 0;
+  font: 500 13px var(--ul-mono);
+}
+.ul-copy textarea {
+  height: 220px;
+  padding: 10px;
+  resize: none;
+  background: #020202;
+  color: var(--ul-pri);
+  border: 1px solid var(--ul-line);
+  font: 12px/1.5 var(--ul-code);
+}
+.ul-copy button {
+  justify-self: end;
+  padding: 8px 16px;
+  background: none;
+  color: var(--ul-pri);
+  border: 1px solid var(--ul-line);
+  font: 500 13px var(--ul-mono);
+  cursor: pointer;
+}
+
+/* ===== ALTERNATE SCREEN ===== */
+.ul-alt {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  background: #020202;
+}
+.ul-alt[hidden] {
+  display: none;
+}
+.ul-alt canvas.ul-ht {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-alt-close] {
+  position: absolute;
+  z-index: 3;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: 14px;
+  padding: 8px 14px;
+  background: rgba(2, 2, 2, 0.85);
+  color: var(--ul-pri);
+  border: 1px solid var(--ul-line);
+  font: 500 13px var(--ul-mono);
+  cursor: pointer;
+}
+[data-alt-close]:focus-visible {
+  outline: 2px solid var(--ul-duet-b);
+  outline-offset: 2px;
+}
+
+/* ===== CLICKABLE EXHIBITS ===== */
+.ul-exhibit.on {
+  pointer-events: auto;
+}
+.ul-exhibit.on[data-opens] > :not(.ul-ex-hint) {
+  cursor: pointer;
+}
+.ul-exhibit.on:focus-visible {
+  outline: 2px solid var(--ul-dark);
+  outline-offset: -10px;
+}
+.ul-ex-hint {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 12px;
+  padding: 4px 9px;
+  background: rgba(2, 2, 2, 0.88);
+  color: var(--ul-pri);
+  border: 1px solid var(--ul-line);
+  font: 500 12px var(--ul-mono);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity var(--ul-d2) var(--ul-ease),
+    transform var(--ul-d2) var(--ul-ease);
+}
+.ul-exhibit.on[data-opens]:hover .ul-ex-hint,
+.ul-exhibit.on:focus-visible .ul-ex-hint {
+  opacity: 1;
+  transform: none;
+}
+
+/* touch has no hover: keep the hint that the exhibit opens */
+@media (hover: none) {
+  .ul-exhibit.on[data-opens] .ul-ex-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== MOVABLE, RESIZABLE STAGE (desktop, fine pointer) ===== */
+@media (min-width: 761px) and (not (pointer: coarse)) {
+  .ul-stage[data-movable] .ul-exhibit {
+    cursor: grab;
+  }
+  body[data-stage-drag="move"] .ul-stage .ul-exhibit {
+    cursor: grabbing;
+  }
+  .ul-rz {
+    position: absolute;
+    z-index: 3;
+  }
+  .ul-rz.r {
+    top: 14px;
+    bottom: 14px;
+    right: 0;
+    width: 12px;
+    cursor: ew-resize;
+  }
+  .ul-rz.b {
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 12px;
+    cursor: ns-resize;
+  }
+  .ul-rz.c {
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    cursor: nwse-resize;
+  }
+  .ul-rz.c::before {
+    content: "";
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--ul-dark);
+    border-bottom: 2px solid var(--ul-dark);
+    opacity: 0;
+    transition: opacity var(--ul-d2) var(--ul-ease);
+  }
+  .ul-stage:hover .ul-rz.c::before,
+  body[data-stage-drag] .ul-rz.c::before {
+    opacity: 0.75;
+  }
+  body[data-stage-drag] * {
+    user-select: none;
+  }
+}
+@media (max-width: 760px) {
+  .ul-crownbox {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    bottom: 10px;
+    width: auto;
+    max-height: none;
+    background: rgba(6, 5, 8, 0.98);
+    backdrop-filter: none;
+  }
+  .ul-cbx-pages {
+    grid-template-columns: 1fr;
+    margin-right: 0;
+    margin-top: 44px;
+  }
+  body[data-crownbox] .ul-scenes,
+  body[data-crownbox] .ul-stage,
+  body[data-crownbox] .ul-nav,
+  body[data-crownbox] .ul-rail,
+  body[data-crownbox] .ul-endcap {
+    filter: none;
+  }
+  .ul-scene[data-hold] {
+    --ul-rise: calc(-37svh - 14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ul-scenes,
+  .ul-stage,
+  .ul-crownbox,
+  .ul-toast,
+  .ul-ex-hint {
+    transition: none !important;
+  }
+  body.ul-swap .ul-scenes,
+  body.ul-swap .ul-stage {
+    filter: none;
+  }
+}
+/* mobile: scene content starts at the top of its region, so hidden (revealable) content extends downward and
+   never pushes the visible text up over the stage card */
+@media (max-width: 760px) {
+  .ul-scene {
+    justify-content: flex-start;
+    padding-top: 18px;
   }
 }
