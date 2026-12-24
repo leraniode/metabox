@@ -9,7 +9,7 @@ Imnetia's assets for v0.1, in the Nocturne duet (indigo `#4d85fd` + violet `#a86
 | 3 | Lockup | [svg/imnetia-lockup.svg](svg/imnetia-lockup.svg) · [png/imnetia-lockup-2048.png](png/imnetia-lockup-2048.png) | 2048×1152 | Press, docs, the end frame of the sting and video. |
 | 4 | README header | [svg/imnetia-readme-header.svg](svg/imnetia-readme-header.svg) · [png/imnetia-readme-header-1600x400.png](png/imnetia-readme-header-1600x400.png) · [png/imnetia-readme-header-3200x800.png](png/imnetia-readme-header-3200x800.png) | 1600×400 (@2× 3200×800) | Top of `leraniode/imnetia`'s README. Snippet: [notes/readme-snippet.md](notes/readme-snippet.md). |
 | 5 | Repo social preview | [svg/imnetia-social-1280x640.svg](svg/imnetia-social-1280x640.svg) · [png/imnetia-social-1280x640.png](png/imnetia-social-1280x640.png) | 1280×640, under 1 MB | GitHub → repo Settings → General → Social preview. |
-| 6 | Announcement card | waiting on the v0.1 copy | 1600×900 | X post image. |
-| 7 | Sting | waiting on the v0.1 copy | 7.5 s, 16:9 (Motion) | X, the start of the video. |
-| 8 | Announcement video | waiting on the v0.1 copy | 15–30 s, 16:9 (Motion) | X launch post. |
-| 9 | Release notes | waiting on the v0.1 copy | Markdown | GitHub release for v0.1. |
+| 6 | Announcement card | [svg/imnetia-v0.1-card.svg](svg/imnetia-v0.1-card.svg) · [png/imnetia-v0.1-card-1600x900.png](png/imnetia-v0.1-card-1600x900.png) | 1600×900 | X post image. Words: [notes/copy.md](notes/copy.md). |
+| 7 | Sting | coming (Motion) | 7.5 s, 16:9 (Motion) | X, the start of the video. |
+| 8 | Announcement video | coming (Motion) | 15–30 s, 16:9 (Motion) | X launch post. |
+| 9 | Release notes | [notes/release-notes-v0.1.md](notes/release-notes-v0.1.md) | Markdown | GitHub release for v0.1.0. |

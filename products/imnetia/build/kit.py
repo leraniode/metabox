@@ -47,15 +47,23 @@ def nocturne_gradient(id_, x1, y1, x2, y2):
     return (f'<linearGradient id="{id_}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'
             f'<stop offset="0" stop-color="{NOCTURNE[0]}"/><stop offset="1" stop-color="{NOCTURNE[1]}"/></linearGradient>')
 
+import functools
+
+@functools.lru_cache(maxsize=None)
+def _font(font_path, wght):
+    from fontTools.ttLib import TTFont
+    f = TTFont(font_path)
+    if wght is not None and "fvar" in f:
+        from fontTools.varLib import instancer
+        f = instancer.instantiateVariableFont(f, {"wght": wght})
+    return f
+
 def outline(text, font_path, size, x, baseline, wght=None, track=0.0):
     """Outlined text as an SVG path d, and the end x. track is in em."""
     from fontTools.ttLib import TTFont
     from fontTools.pens.svgPathPen import SVGPathPen
     from fontTools.pens.transformPen import TransformPen
-    f = TTFont(str(font_path))
-    if wght is not None and "fvar" in f:
-        from fontTools.varLib import instancer
-        f = instancer.instantiateVariableFont(f, {"wght": wght})
+    f = _font(str(font_path), wght)
     gs, cmap, upm = f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm
     k, cx = size / upm, 0.0
     pen = SVGPathPen(gs, ntos=lambda v: "%.2f" % v)
