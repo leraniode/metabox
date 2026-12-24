@@ -14,7 +14,8 @@ def assert_only_colours(svg, allowed):
 def coverage(png_path):
     im = Image.open(png_path).convert("RGBA")
     a = im.getchannel("A")
-    return sum(a.getdata()) / (255 * im.width * im.height)
+    import numpy as np
+    return float(np.asarray(a, dtype=np.float64).sum()) / (255 * im.width * im.height)
 
 def _lum(h):
     def c(v):
