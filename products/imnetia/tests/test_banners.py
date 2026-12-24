@@ -30,5 +30,5 @@ def test_lockup_fits(name, w, h):
 
 @pytest.mark.parametrize("name", ["imnetia-readme-header.svg", "imnetia-social-1280x640.svg"])
 def test_no_text_only_computed(name):
-    allowed = set(kit.NOCTURNE) | set(kit.ARC) | {kit.deep(c) for c in kit.NOCTURNE} | {kit.PAGE, "#ffffff"}
+    allowed = set(kit.NOCTURNE) | set(kit.ARC) | {kit.deep(c) for c in kit.NOCTURNE} | {kit.PAGE, "#ffffff", "#d8d6dc"}
     s = svg(name); assert_no_text(s); assert_only_colours(s, allowed)

@@ -4,9 +4,10 @@ import kit, background
 FONTS = kit.ROOT / "build" / "fonts"
 MAPLE = FONTS / "MapleMono-SemiBold.woff2"
 NUNITO = FONTS / "Nunito[wght].ttf"
+WORD = "#d8d6dc"                     # the Leraniode wordmark colour (two-ink decision, Dec 24)
 MARK_PX = 320                        # mark height at scale 1 (v4 layout)
 TEXT_X = 368                         # text starts 48 px after the mark box
-WORD_SIZE, WORD_BASE = 75, 116       # "leraniode", Nunito 600, arc gradient
+WORD_SIZE, WORD_BASE = 75, 116       # "leraniode", Nunito 600, quiet grey
 NAME_SIZE, NAME_BASE = 168, 262      # "Imnetia", Maple Mono SemiBold, Nocturne
 
 def group(scale):
@@ -14,14 +15,12 @@ def group(scale):
     tx, ty = kit.MARK_TRANSLATE
     wd, wx1 = kit.outline("leraniode", NUNITO, WORD_SIZE, TEXT_X, WORD_BASE, wght=600, track=2 / 108)
     nd, nx1 = kit.outline("Imnetia", MAPLE, NAME_SIZE, TEXT_X, NAME_BASE)
-    stops = "".join(f'<stop offset="{i / 4}" stop-color="{c}"/>' for i, c in enumerate(kit.ARC))
     defs = (kit.nocturne_gradient("markgrad", round(8 - tx, 2), round(8 - ty, 2), round(88 - tx, 2), round(88 - ty, 2))
-            + f'<linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="{TEXT_X}" y1="0" x2="{wx1:.1f}" y2="0">{stops}</linearGradient>'
             + kit.nocturne_gradient("namegrad", TEXT_X, 0, round(nx1, 1), 0))
     s = MARK_PX / 96
     body = (f'<g transform="scale({scale:.4f})">'
             f'<g transform="scale({s:.4f})"><g transform="translate({tx:.2f},{ty:.2f})"><path d="{kit.MARK_D}" fill="none" stroke="url(#markgrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
-            f'<path d="{wd}" fill="url(#arc)"/><path d="{nd}" fill="url(#namegrad)"/></g>')
+            f'<path d="{wd}" fill="{WORD}"/><path d="{nd}" fill="url(#namegrad)"/></g>')
     return defs, body, max(nx1, wx1) * scale, MARK_PX * scale
 
 def compose(w, h, scale, title):

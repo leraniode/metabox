@@ -35,5 +35,10 @@ def test_centred():
     assert abs(left + w / 2 - 1024) <= 2
 
 def test_no_text_only_computed():
-    allowed = set(kit.NOCTURNE) | set(kit.ARC) | {kit.deep(c) for c in kit.NOCTURNE} | {kit.PAGE, "#ffffff"}
+    allowed = set(kit.NOCTURNE) | set(kit.ARC) | {kit.deep(c) for c in kit.NOCTURNE} | {kit.PAGE, "#ffffff", "#d8d6dc"}
     assert_no_text(s()); assert_only_colours(s(), allowed)
+
+def test_wordmark_quiet():
+    t = s()
+    assert 'id="arc"' not in t
+    assert t.count('fill="#d8d6dc"') == 1
