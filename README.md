@@ -10,7 +10,8 @@ that Leraniode uses across repos and other places
 - [assets](./assets/) - source images
 - [designs](./designs/) - design graphics/images
 - [images](./images/) - raster images
-- [logo](./logo/) - leraniode's logo images and source
+- [logo](./logo/) - leraniode's logo images and source: the mark (`logo/`), lockups and wordmark (`logo/lockups/`), animated marks (`logo/animated/`)
+- [readme](./readme/) - README footer for Leraniode repos
 - [UnderLight](./underlight/) - Underlight design files, logo and artwork
 - [WonderTone](./wondertone/) - WonderTone product logo and artwork
 
