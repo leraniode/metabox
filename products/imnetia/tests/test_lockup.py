@@ -22,12 +22,20 @@ def test_name_in_nocturne():
     assert re.findall(r'stop-color="(#[0-9a-f]{6})"', g) == ["#4d85fd", "#a861f2"]
     assert 'fill="url(#namegrad)"' in t
 
-def test_background_tones():
-    t = s()
-    gl = re.search(r'<linearGradient id="bgL".*?</linearGradient>', t, re.S).group(0)
-    gr = re.search(r'<linearGradient id="bgR".*?</linearGradient>', t, re.S).group(0)
-    assert re.findall(r'stop-color="(#[0-9a-f]{6})"', gl)[:2] == ["#4d85fd", kit.deep("#4d85fd")]
-    assert re.findall(r'stop-color="(#[0-9a-f]{6})"', gr)[:2] == ["#a861f2", kit.deep("#a861f2")]
+def test_ground_is_swash_in_nocturne():
+    assert 'href="data:image/jpeg;base64,' in s() and 'id="bgL"' not in s()
+    im = Image.open(ROOT / "png" / "imnetia-lockup-2048.png").convert("RGB")
+    tl, br = im.crop((0, 0, 500, 420)), im.crop((1700, 700, 2048, 1000))
+    strongest = lambda c: max(c.getdata(), key=lambda p: max(p) - min(p))
+    r, g, b = strongest(tl); assert b > g > r            # indigo side
+    r, g, b = strongest(br); assert b > r > g            # violet side
+    assert max(im.getpixel((1024, 150))) < 12            # clear between them
+
+def test_lockup_keeps_clear_of_the_swash():
+    _, _, w, h = lockup.group(1.0)
+    g = Image.open(ROOT / "build/grounds/lockup.jpg").convert("L")
+    x, y = (2048 - w) / 2, (1152 - h) / 2
+    assert g.crop((int(x), int(y), int(x + w), int(y + h))).getextrema()[1] < 12
 
 def test_centred():
     _, _, w, _ = lockup.group(1.0)
