@@ -13,8 +13,9 @@ that Leraniode uses across repos and other places
 - [logo](./logo/) - leraniode's logo images and source: the mark (`logo/`), lockups and wordmark (`logo/lockups/`), animated marks (`logo/animated/`)
 - [readme](./readme/) - README footer for Leraniode repos
 - [swash](./swash/) - Leraniode's background, and the code that draws it
-- [UnderLight](./underlight/) - Underlight design files, logo and artwork
-- [WonderTone](./wondertone/) - WonderTone product logo and artwork
+- [Underlight](./underlight/) - Underlight design files, Leraniode's design system
+- [Wondertone](./wondertone/) - Wondertone mark, logo, favicon and README header
+- [Imnetia](./products/imnetia/) - Imnetia release kit: marks, lockup, README header, social card
 
 ## License
 
