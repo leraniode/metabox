@@ -46,7 +46,18 @@ def test_no_text_only_computed():
     allowed = set(kit.NOCTURNE) | set(kit.ARC) | {kit.deep(c) for c in kit.NOCTURNE} | {kit.PAGE, "#ffffff", "#d8d6dc"}
     assert_no_text(s()); assert_only_colours(s(), allowed)
 
-def test_wordmark_quiet():
+def test_product_stands_alone():
+    """The lockup is the mark and the name; leraniode is not part of it."""
+    _, body, _, _ = lockup.group(1.0)
+    assert body.count("<path") == 2 and "signgrad" not in body
+
+def test_leraniode_signs_below_in_paragon():
     t = s()
-    assert 'id="arc"' not in t
-    assert t.count('fill="#d8d6dc"') == 1
+    g = re.search(r'<linearGradient id="signgrad".*?</linearGradient>', t, re.S).group(0)
+    assert re.findall(r'stop-color="(#[0-9a-f]{6})"', g) == ["#a861f2", "#e33bb3"]
+    _, _, _, gh = lockup.group(1.0)
+    (x, y, w, h) = lockup.sign_box(2048, 1152)
+    assert abs(x + w / 2 - 1024) <= 2                       # centred
+    assert y > (1152 + gh) / 2 + 60 and y + h < 1152 - 40   # under the lockup, clear of both
+    ground = Image.open(ROOT / "build/grounds/lockup.jpg").convert("L")
+    assert ground.crop((int(x), int(y), int(x + w), int(y + h))).getextrema()[1] < 12

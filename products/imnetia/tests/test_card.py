@@ -33,6 +33,12 @@ def test_text_block_margins():
     x0, y0, x1, y1 = card.TEXT_BOX
     assert x0 >= 96 and y0 >= 96 and 1600 - x1 >= 96 and 900 - y1 >= 96
 
+def test_signature_clear_of_the_swash():
+    im = Image.open(ROOT / "build/grounds/card.jpg").convert("L")
+    import card
+    y = card.TEXT_BOX[3] * im.height / 900; k = im.width / 1600
+    assert im.crop((int(1240 * k), int(y - 60 * im.height / 900), int(1504 * k), int(y + 4))).getextrema()[1] < 12
+
 def test_no_text_only_computed():
     s = (ROOT / "svg/imnetia-v0.1-card.svg").read_text()
     allowed = set(kit.NOCTURNE) | set(kit.ARC) | {kit.deep(c) for c in kit.NOCTURNE} | {kit.PAGE, "#ffffff"} | set(TEXT)

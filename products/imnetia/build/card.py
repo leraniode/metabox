@@ -66,9 +66,10 @@ def build():
         y += FACT_GAP
     bottom = y - FACT_GAP - FACT[2] + 10
     TEXT_BOX = (M, top, W - M, bottom)
+    sdefs, sbody = lockup.signature(W, H, right=W - M, base=bottom - 10)
     body = "".join(f'<path d="{d}" fill="{c}"/>' for d, c in paths)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><title>Imnetia v0.1</title>'
-           f'<defs>{gdefs}</defs>{background.swash('card', W, H)}<g transform="translate({M} {M})">{gbody}</g>{body}</svg>')
+           f'<defs>{gdefs}{sdefs}</defs>{background.swash('card', W, H)}<g transform="translate({M} {M})">{gbody}</g>{body}{sbody}</svg>')
     p = kit.ROOT / "svg/imnetia-v0.1-card.svg"; p.write_text(svg)
     kit.render_png(p, kit.ROOT / "png/imnetia-v0.1-card-1600x900.png", W, H)
     (kit.ROOT / "notes/card-text.json").write_text(json.dumps({"sentences": [head] + facts, "lines": set_lines}, indent=2, ensure_ascii=False))

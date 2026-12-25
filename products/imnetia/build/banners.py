@@ -4,7 +4,7 @@ import kit, lockup
 BOXES = {}  # svg name -> (x, y, w, h) of the lockup group, for checks
 
 def _one(name, w, h, scale, pngs, ground):
-    svg, box = lockup.compose(w, h, scale, "Leraniode Imnetia", ground)
+    svg, box = lockup.compose(w, h, scale, "Imnetia, by Leraniode", ground)
     BOXES[name] = box
     p = kit.ROOT / "svg" / name
     p.write_text(svg)
