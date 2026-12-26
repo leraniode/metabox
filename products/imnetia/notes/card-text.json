@@ -1,0 +1,17 @@
+{
+  "sentences": [
+    "Answers you can trace, from a 2 MB binary.",
+    "The same input gives the same answer, bit for bit, on 64-bit and 32-bit machines.",
+    "Every answer names the knowledge it came from, and when there's no answer it says \"I don't know.\"",
+    "Pure Go, with no third-party dependencies, and the whole example builds to about 2 MB for a Pi Zero."
+  ],
+  "lines": [
+    "Answers you can trace,",
+    "from a 2 MB binary.",
+    "The same input gives the same answer, bit for bit, on 64-bit and 32-bit machines.",
+    "Every answer names the knowledge it came from,",
+    "and when there's no answer it says \"I don't know.\"",
+    "Pure Go, with no third-party dependencies,",
+    "and the whole example builds to about 2 MB for a Pi Zero."
+  ]
+}
