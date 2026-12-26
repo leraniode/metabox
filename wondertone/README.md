@@ -7,7 +7,7 @@ The marks for Wondertone, for colour. It wears Paragon, violet into pink.
 | Piece | Files | Use it for |
 |---|---|---|
 | Mark | [wondertone-mark.svg](svg/wondertone-mark.svg) · [wondertone-mark-white.svg](svg/wondertone-mark-white.svg) · [wondertone-mark-black.svg](svg/wondertone-mark-black.svg) · [wondertone-mark-512.png](png/wondertone-mark-512.png) | Icons, avatars, docs. White on dark, black on light |
-| Small mark | [wondertone-mark-small.svg](svg/wondertone-mark-small.svg) · [wondertone-mark-small-white.svg](svg/wondertone-mark-small-white.svg) · [favicon.ico](favicon.ico) | 16 to 24 px |
+| Small mark | [wondertone-mark-small.svg](svg/wondertone-mark-small.svg) · [wondertone-mark-small-white.svg](svg/wondertone-mark-small-white.svg) · [favicon.ico](favicon.ico) | Below 48 px |
 | Logo | [wondertone-logo-1024.png](png/wondertone-logo-1024.png) · [wondertone-logo.svg](svg/wondertone-logo.svg) | The mark on its square tile, where a picture must fill its frame |
 | Animated mark | [wondertone-mark-animated.svg](svg/wondertone-mark-animated.svg) | Plays once. Shows the finished mark where motion is off |
 | Lockup, swash | [wondertone-lockup-2048.png](png/wondertone-lockup-2048.png) · [wondertone-lockup.svg](svg/wondertone-lockup.svg) | Covers, press, link images |
@@ -16,4 +16,4 @@ The marks for Wondertone, for colour. It wears Paragon, violet into pink.
 
 **How it moves:** The page is ruled, and the tones step across it.
 
-Below 24 px, use `wondertone-mark-small`: it has fewer, thicker stripes.
+Below 48 px, use `wondertone-mark-small`: it has fewer, thicker stripes.
