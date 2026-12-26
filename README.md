@@ -23,7 +23,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 
 | Folder | What's inside |
 |---|---|
-| [logo](./logo/) | The mark and square tile. `lockups/` has the mark with the word, and the word alone. `animated/` has the moving marks. `icons/` has the favicon and app icons |
+| [logo](./logo/) | The mark, the square tile, and the avatar for profiles (`avatar.png`, 1024×1024). `lockups/` has the mark with the word, and the word alone. `animated/` has the moving marks. `icons/` has the favicon and app icons |
 | [images](./images/) | The name on the swash, ready to place |
 | [swash](./swash/) | The background: the code that draws it, and stills in every duet |
 | [canvas](./canvas/) | The swash as a whole surface: the code, and stills in every duet, full and quiet |
