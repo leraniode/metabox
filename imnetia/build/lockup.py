@@ -3,7 +3,7 @@ import kit, background
 
 FONTS = kit.ROOT / "build" / "fonts"
 NAME_FONT = FONTS / "Sora[wght].ttf"
-NUNITO = FONTS / "Nunito[wght].ttf"
+WORD = FONTS / "LeraniodeWord.ttf"
 PARAGON = ("#a861f2", "#e33bb3")     # Leraniode's own duet, for its signature
 MARK_PX = 320                        # mark height at scale 1
 TEXT_X = 384                         # text starts 64 px after the mark box
@@ -13,7 +13,7 @@ NAME_TRACK = 0.004
 def _sign(w, h):
     size = max(30, h * 0.05)         # small, but readable in a README
     base = h - h * 0.087
-    width = kit.outline("leraniode", NUNITO, size, 0, 0, wght=600, track=2 / 108)[1]
+    width = kit.outline("leraniode", WORD, size, 0, 0, wght=600, track=2 / 108)[1]
     return size, base, (w - width) / 2, width
 
 def sign_box(w, h):
@@ -25,7 +25,7 @@ def signature(w, h, right=None, base=None):
     size, b, x, width = _sign(w, h)
     if right is not None: x = right - width
     base = b if base is None else base
-    d, x1 = kit.outline("leraniode", NUNITO, size, x, base, wght=600, track=2 / 108)
+    d, x1 = kit.outline("leraniode", WORD, size, x, base, wght=600, track=2 / 108)
     defs = (f'<linearGradient id="signgrad" gradientUnits="userSpaceOnUse" x1="{x:.1f}" y1="0" x2="{x1:.1f}" y2="0">'
             f'<stop offset="0" stop-color="{PARAGON[0]}"/><stop offset="1" stop-color="{PARAGON[1]}"/></linearGradient>')
     return defs, f'<path id="signature" d="{d}" fill="url(#signgrad)"/>'
