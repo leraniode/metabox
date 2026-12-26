@@ -3,15 +3,15 @@
 .still { display: none; }
 .arc { stroke-dasharray: 61 244; animation: arc 0.88s ease-in-out 0.21s 1 backwards; }
 @keyframes arc { from { stroke-dashoffset: 65.5; } to { stroke-dashoffset: 0; } }
-.f1 { animation: show .01s linear 1.13s 1 backwards; }
-.f2 { animation: show .01s linear 1.22s 1 backwards; }
-.f3 { animation: show .01s linear 1.31s 1 backwards; }
-.f4 { animation: show .01s linear 1.39s 1 backwards; }
-.f5 { animation: show .01s linear 1.48s 1 backwards; }
-.f6 { animation: show .01s linear 1.57s 1 backwards; }
+.f1 { animation: show .15s ease-out 1.13s 1 backwards; }
+.f2 { animation: show .15s ease-out 1.22s 1 backwards; }
+.f3 { animation: show .15s ease-out 1.31s 1 backwards; }
+.f4 { animation: show .15s ease-out 1.39s 1 backwards; }
+.f5 { animation: show .15s ease-out 1.48s 1 backwards; }
+.f6 { animation: show .15s ease-out 1.57s 1 backwards; }
 @keyframes show { from { opacity: 0; } to { opacity: 1; } }
-.p0 { animation: show .01s linear 1.04s 1 backwards; }
-.p1 { animation: show .01s linear 1.46s 1 backwards; }
+.p0 { animation: show .15s ease-out 1.04s 1 backwards; }
+.p1 { animation: show .15s ease-out 1.46s 1 backwards; }
 @media (prefers-reduced-motion: reduce) { .move { display: none; } .still { display: inline; } }
 </style>
 <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="14" x2="82" y2="82"><stop offset="0" stop-color="#1ba09a"/><stop offset="1" stop-color="#0c9ac3"/></linearGradient></defs>

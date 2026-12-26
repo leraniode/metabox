@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><title>Lythin mark</title>
 <style>
 .still { display: none; }
-.m1 { stroke-dasharray: 31 124; animation: m1 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 backwards; }
+.m1 { stroke-dasharray: 31 124; animation: m1 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 backwards, show .14s linear 0s 1 backwards; }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
 @keyframes m1 { from { stroke-dashoffset: 45.71; } to { stroke-dashoffset: 0; } }
-.m2 { stroke-dasharray: 67 268; animation: m2 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s 1 backwards; }
+.m2 { stroke-dasharray: 67 268; animation: m2 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s 1 backwards, show .14s linear 0.22s 1 backwards; }
 @keyframes m2 { from { stroke-dashoffset: 83.27; } to { stroke-dashoffset: 0; } }
-.m3 { stroke-dasharray: 67 268; animation: m3 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s 1 backwards; }
+.m3 { stroke-dasharray: 67 268; animation: m3 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s 1 backwards, show .14s linear 0.22s 1 backwards; }
 @keyframes m3 { from { stroke-dashoffset: 83.27; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .move { display: none; } .still { display: inline; } }
 </style>
