@@ -9,8 +9,9 @@ READMEs, profiles and pages load from this repo's `main` branch, so a file keeps
 | [logo](./logo/) | Leraniode's mark and square tile. `lockups/` has the mark with the word, and the word alone. `animated/` has the moving marks. `icons/` has the favicon and app icons |
 | [images](./images/) | Leraniode's name on the swash, ready to place, as SVG and PNG |
 | [swash](./swash/) | Leraniode's background: the code that draws it, and stills in every duet |
-| [social](./social/) | Profile images, starting with X |
-| [readme](./readme/) | The footer for Leraniode READMEs |
+| [social](./social/) | Profile images for X (`x/`), and link previews for each repo (`github/`) |
+| [readme](./readme/) | The footer for Leraniode READMEs, and a divider |
+| [badges](./badges/) | Badges for READMEs |
 | [products/imnetia](./products/imnetia/) | Imnetia's release kit |
 | [products/wondertone](./products/wondertone/) | Wondertone's marks, tile, favicon and README header |
 
