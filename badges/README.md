@@ -11,9 +11,9 @@ Small signs for READMEs, 28 px high. Each one opens with a strip of the swash ed
 | ![go](./go.svg) | `go.svg` |
 | ![honest-limits](./honest-limits.svg) | `honest-limits.svg` |
 | ![license-mit](./license-mit.svg) | `license-mit.svg` |
-| ![no-black-boxes](./no-black-boxes.svg) | `no-black-boxes.svg` |
 | ![part-of-leraniode](./part-of-leraniode.svg) | `part-of-leraniode.svg` |
 | ![rust](./rust.svg) | `rust.svg` |
+| ![see-inside](./see-inside.svg) | `see-inside.svg` |
 | ![typescript](./typescript.svg) | `typescript.svg` |
 | ![wondertone](./wondertone.svg) | `wondertone.svg` |
 | ![zig](./zig.svg) | `zig.svg` |

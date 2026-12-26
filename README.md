@@ -4,18 +4,33 @@
 
 READMEs, profiles and pages load from this repo's `main` branch, so a file keeps its path once something links to it.
 
+## Products
+
+Each product has its own folder with the same set inside: the mark, the logo, the animated mark, lockups on both swashes and a README header.
+
+| | |
+|---|---|
+| [imnetia](./imnetia/) | Also has the v0.1 release kit |
+| [lythin](./lythin/) | |
+| [lysip](./lysip/) | |
+| [alolyte](./alolyte/) | |
+| [anemode](./anemode/) | |
+| [onix](./onix/) | |
+| [wondertone](./wondertone/) | Also has a small-size mark |
+| [x](./x/) | Not a product: the mark for `leraniode/x` |
+
+## Leraniode
+
 | Folder | What's inside |
 |---|---|
-| [logo](./logo/) | Leraniode's mark and square tile. `lockups/` has the mark with the word, and the word alone. `animated/` has the moving marks. `icons/` has the favicon and app icons |
-| [images](./images/) | Leraniode's name on the swash, ready to place, as SVG and PNG |
-| [swash](./swash/) | Leraniode's background: the code that draws it, and stills in every duet |
+| [logo](./logo/) | The mark and square tile. `lockups/` has the mark with the word, and the word alone. `animated/` has the moving marks. `icons/` has the favicon and app icons |
+| [images](./images/) | The name on the swash, ready to place |
+| [swash](./swash/) | The background: the code that draws it, and stills in every duet |
+| [canvas](./canvas/) | The swash as a whole surface: the code, and stills in every duet, full and quiet |
+| [templates](./templates/) | Layouts for documents and artwork |
 | [social](./social/) | Profile images for X (`x/`), and link previews for each repo (`github/`) |
-| [readme](./readme/) | The footer for Leraniode READMEs, and a divider |
+| [readme](./readme/) | The footer for READMEs, and a divider |
 | [badges](./badges/) | Badges for READMEs |
-| [products/imnetia](./products/imnetia/) | Imnetia's release kit |
-| [products/wondertone](./products/wondertone/) | Wondertone's marks, tile, favicon and README header |
-
-Each product's files go in `products/<name>/`, with `svg/` for sources and `png/` for exports.
 
 ## License
 
