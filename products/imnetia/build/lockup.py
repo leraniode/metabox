@@ -2,12 +2,13 @@
 import kit, background
 
 FONTS = kit.ROOT / "build" / "fonts"
-MAPLE = FONTS / "MapleMono-SemiBold.woff2"
+NAME_FONT = FONTS / "Sora[wght].ttf"
 NUNITO = FONTS / "Nunito[wght].ttf"
 PARAGON = ("#a861f2", "#e33bb3")     # Leraniode's own duet, for its signature
 MARK_PX = 320                        # mark height at scale 1
 TEXT_X = 384                         # text starts 64 px after the mark box
-NAME_SIZE, NAME_BASE = 202, 233      # "Imnetia", Maple Mono SemiBold, Nocturne, centred on the mark
+NAME_SIZE, NAME_BASE = 206, 234      # "Imnetia", Sora SemiBold, Nocturne, centred on the mark
+NAME_TRACK = 0.004
 
 def _sign(w, h):
     size = max(30, h * 0.05)         # small, but readable in a README
@@ -31,13 +32,12 @@ def signature(w, h, right=None, base=None):
 
 def group(scale):
     """(defs, body, width, height) of the lockup at the given scale, origin at its top-left."""
-    tx, ty = kit.MARK_TRANSLATE
-    nd, nx1 = kit.outline("Imnetia", MAPLE, NAME_SIZE, TEXT_X, NAME_BASE)
-    defs = (kit.nocturne_gradient("markgrad", round(8 - tx, 2), round(8 - ty, 2), round(88 - tx, 2), round(88 - ty, 2))
+    nd, nx1 = kit.outline("Imnetia", NAME_FONT, NAME_SIZE, TEXT_X, NAME_BASE, wght=600, track=NAME_TRACK)
+    defs = (kit.nocturne_gradient("markgrad", *kit.MARK_GRAD)
             + kit.nocturne_gradient("namegrad", TEXT_X, 0, round(nx1, 1), 0))
     s = MARK_PX / 96
     body = (f'<g transform="scale({scale:.4f})">'
-            f'<g transform="scale({s:.4f})"><g transform="translate({tx:.2f},{ty:.2f})"><path d="{kit.MARK_D}" fill="none" stroke="url(#markgrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
+            f'<g transform="scale({s:.4f})"><path d="{kit.MARK_D}" fill="url(#markgrad)"/></g>'
             f'<path d="{nd}" fill="url(#namegrad)"/></g>')
     return defs, body, nx1 * scale, MARK_PX * scale
 

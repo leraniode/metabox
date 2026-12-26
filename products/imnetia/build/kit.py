@@ -5,9 +5,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 NOCTURNE = ("#4d85fd", "#a861f2")                      # indigo + violet, one identity
 ARC = ("#1ba09a", "#0c9ac3", "#4d85fd", "#a861f2", "#e33bb3")
 PAGE = "#020202"
-# v4 Imnetia: top end closed further, middle lowered (logos-v4/imnetia-mark.svg)
-MARK_D = "M52.04,29.76 A14.82,14.82 0 1 1 61.77,45.79 L30.82,34.84 A15.39,15.39 0 1 0 33.38,62.67"
-MARK_TRANSLATE = (2.10, 7.10)
+# Cut solid: a hook on the left, a long run, a full curl on the right. Its two sides never match.
+MARK_D = (ROOT / "build" / "mark.path").read_text()
+MARK_LINE = (ROOT / "build" / "mark.line").read_text()  # the middle of the stroke, for drawing it on
+MARK_GRAD = (14, 14, 82, 82)
 
 def _lin(c):
     c /= 255

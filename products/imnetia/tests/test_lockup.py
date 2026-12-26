@@ -61,3 +61,11 @@ def test_leraniode_signs_below_in_paragon():
     assert y > (1152 + gh) / 2 + 60 and y + h < 1152 - 40   # under the lockup, clear of both
     ground = Image.open(ROOT / "build/grounds/lockup.jpg").convert("L")
     assert ground.crop((int(x), int(y), int(x + w), int(y + h))).getextrema()[1] < 12
+
+def test_name_is_set_in_sora():
+    assert lockup.NAME_FONT.name == "Sora[wght].ttf"
+    d, _ = kit.outline("Imnetia", lockup.NAME_FONT, lockup.NAME_SIZE, lockup.TEXT_X, lockup.NAME_BASE, wght=600, track=lockup.NAME_TRACK)
+    assert d in s()
+
+def test_no_maple_mono_left():
+    assert not list((ROOT / "build/fonts").glob("Maple*"))

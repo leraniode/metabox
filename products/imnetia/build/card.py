@@ -4,8 +4,8 @@ import kit, lockup, background
 
 W, H, M = 1600, 900, 96
 FONTS = kit.ROOT / "build" / "fonts"
-MAPLE, PLEX = FONTS / "MapleMono-SemiBold.woff2", FONTS / "IBMPlexSans[wdth,wght].ttf"
-HEAD = ("#d8d6dc", 72, 84)   # colour, size, line height
+SORA, PLEX = FONTS / "Sora[wght].ttf", FONTS / "IBMPlexSans[wdth,wght].ttf"
+HEAD = ("#d8d6dc", 76, 88)   # colour, size, line height
 FACT = ("#9f9cab", 34, 48)
 FACT_GAP = 22
 TEXT_BOX = None
@@ -56,8 +56,8 @@ def build():
     width = W - 2 * M
     y, paths, set_lines = M + gh + 92, [], []
     top = y - HEAD[1]
-    for line in wrap(head, MAPLE, HEAD[1], width):
-        d, _ = kit.outline(line, MAPLE, HEAD[1], M, y); paths.append((d, HEAD[0])); set_lines.append(line); y += HEAD[2]
+    for line in wrap(head, SORA, HEAD[1], width, wght=600):
+        d, _ = kit.outline(line, SORA, HEAD[1], M, y, wght=600); paths.append((d, HEAD[0])); set_lines.append(line); y += HEAD[2]
     y += 40
     right = M
     for f in facts:

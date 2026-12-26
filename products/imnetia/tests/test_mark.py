@@ -24,7 +24,7 @@ def test_mark_uses_nocturne():
 def test_mark_geometry():
     s = read("imnetia-mark.svg")
     assert 'viewBox="0 0 96 96"' in s
-    assert 'stroke-width="8"' in s and 'stroke-linecap="round"' in s
+    assert "stroke" not in s                     # cut solid, not drawn with a pen
     assert re.search(r'<path[^>]*\sd="([^"]+)"', s).group(1) == kit.MARK_D
 
 @pytest.mark.parametrize("name,colour", [("imnetia-mark-white.svg", "#ffffff"), ("imnetia-mark-black.svg", "#020202")])
@@ -53,3 +53,11 @@ def test_black_on_white_contrast():
 def test_usage_notes():
     t = (ROOT / "notes" / "mark-usage.md").read_text()
     assert "16 units" in t and "16 px" in t
+
+def test_never_an_infinity_sign():
+    """Its two sides must not match: turned half round, the mark lands mostly beside itself."""
+    import io, subprocess, numpy as np
+    out = subprocess.run(["rsvg-convert", "-w", "192", str(SVG / "imnetia-mark.svg")], check=True, capture_output=True).stdout
+    a = np.asarray(Image.open(io.BytesIO(out)).convert("RGBA"))[..., 3] > 127
+    b = a[::-1, ::-1]
+    assert (a & b).sum() / (a | b).sum() < 0.6
