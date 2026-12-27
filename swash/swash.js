@@ -80,7 +80,7 @@ vec4 mark(vec2 p){
     float cov = smoothstep(blur, -blur, d + (1. - uForm)*.05);
     float film = exp(min(d, 0.)/mix(.05, .012, e))*1.05 + .16;       // solid at first, then lit along its edge like the sheets
     float a = cov*w*mix(1., min(film, 1.), smoothstep(0., .22, e))*(1. - smoothstep(.55, 1., e))*uForm;
-    float g = smoothstep(-.40, .40, dot(m, normalize(vec2(1., -.62))));
+    float g = clamp(((m.x + .30)*.64 + (.30 - m.y)*.52)/.68, 0., 1.);
     sum += vec4(mix(uA, uB, g), 1.)*a;
   }
   return sum;
@@ -164,8 +164,8 @@ vec4 sheets(vec2 p, vec3 tone, vec3 tone2, float seed){
 void main(){
   SOFT = max(1./min(uRes.x, uRes.y), .7*length(vec2(length(dFdx(q)), length(dFdy(q)))));
   vec4 c = uSg < 0. ? sheets(q, uA, uB, 2.4) : sheets(q, uB, uA, 3.3);
-  vec3 flat1 = mix(mix(uA, uB, smoothstep(-.40, .40, dot(m, normalize(vec2(1., .62))))), uSg < 0. ? uA : uB, smoothstep(.0, .5, k));
-  float f = 1. - smoothstep(.08, .62, k), cov = smoothstep(0., 1.25*fwidth(rim), rim);
+  vec3 flat1 = mix(mix(uA, uB, clamp(((m.x + .30)*.64 + (m.y + .30)*.52)/.68, 0., 1.)), uSg < 0. ? uA : uB, smoothstep(.0, .5, k));
+  float f = 1. - smoothstep(.08, .62, k), cov = rim > .9999 ? 1. : smoothstep(0., max(1.25*fwidth(rim), 1e-4), rim);
   float al = clamp(max(c.a*.62, max(c.r, max(c.g, c.b))*.62), 0., 1.); al = uSolid > 0. ? clamp(max(c.a, max(c.r, max(c.g, c.b))), 0., 1.) : mix(c.a, al, smoothstep(.7, 1., k));
   vec3 rgb = mix(c.rgb, flat1, f); al = mix(al, 1., f); rgb += (hash(gl_FragCoord.xy) - .5)/255.*1.5*step(.001, al); o = vec4(max(rgb, 0.), al)*cov; }
 `;
