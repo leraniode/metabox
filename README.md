@@ -35,3 +35,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 ## License
 
 Creative Commons Attribution-NonCommercial-NoDerivatives. See [LICENSE](./LICENSE).
+
+---
+
+[![part of leraniode](./badges/part-of-leraniode.svg)](https://github.com/leraniode)
