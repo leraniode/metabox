@@ -29,6 +29,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 | [canvas](./canvas/) | The swash as a whole surface: the code, and stills in every duet, full and quiet |
 | [templates](./templates/) | Layouts for documents and artwork |
 | [social](./social/) | Profile images for X (`x/`), and link previews for each repo (`github/`) |
+| [press](./press/) | For people writing about Leraniode: descriptions, facts and a zip of the logos |
 | [readme](./readme/) | The footer for READMEs, and a divider |
 | [badges](./badges/) | Badges for READMEs |
 
