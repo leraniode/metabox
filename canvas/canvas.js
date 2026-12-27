@@ -33,13 +33,14 @@ void main(){
     float u = dot(q, al), v = dot(q, in2), far = 2.*(h.x*abs(in2.x) + h.y*abs(in2.y));
     // the cloth is pulled: folds gather in places and open in others
     v += .10*sin(u*1.7 + 1.3 + uT*.05) + .055*sin(u*3.1 - v*1.6 + uT*.07); u += .07*sin(v*4. + uT*.08);
-    far *= uEnd; float n = ceil(far/.125) + 2.;
-    for (float i = 0.; i < 40.; i++) { if (i >= n) break; float f = 1. - i/n, k = i*1.7;
-      float base = far*1.06*f + .035*sin(k*2.3), ph = 2.4 + i*.42 + uT*.06, x = 4.3*u + ph, w = sin(x) + .22*sin(1.9*x + k);
+    far *= uEnd*1.06;
+    // the sheets keep their distance from the outer edge, whatever the size, so nothing shifts while the view zooms or draws back; new ones fade in at the corner
+    for (float i = 0.; i < 44.; i++) { float at = far - i*.115; if (at <= 0.) break; float f = at/max(far, .001), k = i*1.7, here = smoothstep(0., .115, at);
+      float base = at + .035*sin(k*2.3), ph = 2.4 + i*.42 + uT*.06, x = 4.3*u + ph, w = sin(x) + .22*sin(1.9*x + k);
       float amp = .060 + .022*sin(k*1.1), dw = (cos(x) + .42*cos(1.9*x + k))*4.3*amp, d = (base + amp*w - v)/sqrt(1. + dw*dw);
       float turn = .5 + .5*sin(x*.8 + k + uT*.11); turn = turn*turn*(3. - 2.*turn);
       vec3 tn = mix(uA, uB, smoothstep(.12, .88, f));
-      col = film(col, tn, d, mix(.15, .95, turn), .95, px, uLight); }
+      col = mix(col, film(col, tn, d, mix(.15, .95, turn), .95, px, uLight), here); }
   }
   col += vec3(2./255.); col += (hash(gl_FragCoord.xy) - .5)/255.*1.5; o = vec4(clamp(col, 0., 1.), 1.);
 }`;
