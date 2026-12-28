@@ -14,6 +14,10 @@ The marks for Wondertone, for colour. It wears Paragon, violet into pink.
 | Lockup, swash edge | [wondertone-lockup-edge-2400.png](png/wondertone-lockup-edge-2400.png) · [wondertone-lockup-edge.svg](svg/wondertone-lockup-edge.svg) | Wide, short places |
 | README header | [wondertone-readme-header-3200x800.png](png/wondertone-readme-header-3200x800.png) · [wondertone-readme-header.svg](svg/wondertone-readme-header.svg) | The top of the README |
 
+**How it moves:** The page is ruled, and the tones step across it.
+
+Below 48 px, use `wondertone-mark-small`: it has fewer, thicker stripes.
+
 ## Releases
 
 Covers for GitHub releases, 1600×900, made from [the release template](../templates/artwork/release.html). To make the next one, copy the newest HTML, change the version and the line, and take a 1600×900 screenshot.
@@ -21,7 +25,3 @@ Covers for GitHub releases, 1600×900, made from [the release template](../templ
 | Version | Cover | Source | Line |
 |---|---|---|---|
 | v0.5 | [v0.5.png](releases/v0.5.png) | [v0.5.html](releases/v0.5.html) | Mood in three axes, and every mood within reach. |
-
-**How it moves:** The page is ruled, and the tones step across it.
-
-Below 48 px, use `wondertone-mark-small`: it has fewer, thicker stripes.
