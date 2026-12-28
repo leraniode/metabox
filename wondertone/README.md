@@ -17,3 +17,11 @@ The marks for Wondertone, for colour. It wears Paragon, violet into pink.
 **How it moves:** The page is ruled, and the tones step across it.
 
 Below 48 px, use `wondertone-mark-small`: it has fewer, thicker stripes.
+
+## Releases
+
+Covers for GitHub releases, 1600×900, made from [the release template](../templates/artwork/release.html). To make the next one, copy the newest HTML, change the version and the line, and take a 1600×900 screenshot.
+
+| Version | Cover | Source | Line |
+|---|---|---|---|
+| v0.5 | [v0.5.png](releases/v0.5.png) | [v0.5.html](releases/v0.5.html) | Mood in three axes, and every mood within reach. |
