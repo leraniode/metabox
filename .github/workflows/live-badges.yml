@@ -1,0 +1,44 @@
+name: Live badges
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["badges/live/**", ".github/workflows/live-badges.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-badges
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools==4.69.1 pytest==9.2.0
+      - run: python -m pytest -q badges/live
+      - run: python badges/live/live.py "$RUNNER_TEMP/live"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Keep them on the live branch
+        run: |
+          cd "$RUNNER_TEMP/live"
+          git init -q -b live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Drawn every hour by .github/workflows/live-badges.yml on main. Don't edit by hand." > README.md
+          git add -A && git commit -q -m "chore: draw the live badges"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q origin live 2>/dev/null && git diff --quiet FETCH_HEAD HEAD; then
+            echo "Nothing changed"
+          else
+            git push -q --force origin live
+          fi
