@@ -8,11 +8,11 @@ Imnetia answers within a bounded domain from authored knowledge: sparse concept 
 
 ## What's in v0.1
 
-**Deterministic.** The same input gives the same answer, bit for bit, on 64-bit and 32-bit machines. I compared every score from all 26 example cases on amd64 and on 32-bit x86: the two outputs are identical down to the last bit.
+**Deterministic.** The same input gives the same answer, bit for bit, on 64-bit and 32-bit machines. I compared every score from 312 questions (the example's 26 cases and 286 it was never shown) on amd64 and on 32-bit x86: the two outputs are identical down to the last bit.
 
-**Traceable.** Every answer names the knowledge it came from, and when there's no answer it says "I don't know." Each response carries the id of the matched unit and of every fragment used. 11 of the example's 26 cases expect "I don't know", and all 11 pass.
+**Traceable.** Every answer names the knowledge it came from, so you can see why it answered. Each response carries the id of the matched unit and of every fragment used. It can say "I don't know", but not reliably yet: shown 167 real GitHub issue titles outside its domain, it refused 142.
 
-**Small.** Pure Go, with no third-party dependencies, and the whole example builds to about 2 MB for a Pi Zero. The only dependency is Centrix, which is Leraniode's own and itself depends on nothing outside the standard library. The example builds to 1.97 MB for ARMv6, 2.2 MB for MIPS routers, and 2.0 MB for amd64 (stripped).
+**Small.** Pure Go, with no third-party dependencies, and the whole example builds to about 2 MB for a Pi Zero. The only dependency is Centrix, which is Leraniode's own and itself depends on nothing outside the standard library. The example builds to 1.97 MB for ARMv6, 2.29 MB for MIPS routers, and 2.01 MB for amd64 (stripped).
 
 ## Install
 
