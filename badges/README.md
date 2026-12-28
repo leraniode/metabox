@@ -24,4 +24,19 @@ Small signs for READMEs, 28 px high. Each one opens with a strip of the swash ed
 [![part of leraniode](https://raw.githubusercontent.com/leraniode/metabox/main/badges/part-of-leraniode.svg)](https://github.com/leraniode)
 ```
 
-They only say things that stay true. For anything that changes by itself, such as a build result or a version, use a live badge.
+They only say things that stay true.
+
+## Live badges
+
+A version and a test result change by themselves, so these are drawn again every hour by [`live.py`](./live/live.py) and kept on the `live` branch. There is no server: the workflow asks GitHub, draws the badge and saves it.
+
+| Badge | File on `live` |
+|---|---|
+| version | `<repo>-version.svg` |
+| tests | `<repo>-tests.svg` |
+
+```md
+[![tests](https://raw.githubusercontent.com/leraniode/metabox/live/imnetia-tests.svg)](https://github.com/leraniode/imnetia/actions)
+```
+
+To add a repo, add its name and duet to `REPOS` in `live.py`. They can be up to about an hour behind.
