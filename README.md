@@ -16,7 +16,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 | [alolyte](./alolyte/) | |
 | [anemode](./anemode/) | |
 | [onix](./onix/) | |
-| [wondertone](./wondertone/) | Also has a small-size mark |
+| [wondertone](./wondertone/) | Also has a small-size mark, and release covers |
 | [x](./x/) | Not a product: the mark for `leraniode/x` |
 
 ## Leraniode
