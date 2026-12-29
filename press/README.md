@@ -12,7 +12,7 @@ Leraniode makes tools you can see inside: what they do, why they did it, and whe
 
 ## In a paragraph
 
-Leraniode is a software company that started in 2026. It makes tools you can see inside: what they do, why they did it, and where they stop. They are for people who build, design, create and plan, and the first ones are for developers. Wondertone, a colour library, and Imnetia, question answering for small hardware, are both open source.
+Leraniode is a software company that started in 2026. It makes tools you can see inside: what they do, why they did it, and where they stop. They are for people who build, design, create and plan, and the first ones are for developers. Wondertone, a colour library, and Imnetia, traceable intelligence for small hardware, are both open source.
 
 ## Facts
 
@@ -29,7 +29,7 @@ Leraniode is a software company that started in 2026. It makes tools you can see
 | | What it is | State, December 2026 |
 |---|---|---|
 | [Wondertone](https://github.com/leraniode/wondertone) | Describe a colour by its light, vibrancy, hue and energy, and get the exact value. A Go library, MIT | v0.4.0, before 1.0 |
-| [Imnetia](https://github.com/leraniode/imnetia) | Question answering for small hardware that names the knowledge behind every answer. Written in Go, MIT | Experimental, no release yet |
+| [Imnetia](https://github.com/leraniode/imnetia) | Deterministic, traceable intelligence for small hardware. Every answer names the knowledge behind it. Written in Go, MIT | Experimental, no release yet |
 
 ## See them work
 
