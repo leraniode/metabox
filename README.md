@@ -15,6 +15,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 | | |
 |---|---|
 | [imnetia](./imnetia/) | Also has the v0.1 release kit |
+| [leritos](./leritos/) | |
 | [lythin](./lythin/) | |
 | [lysip](./lysip/) | |
 | [alolyte](./alolyte/) | |
