@@ -3,9 +3,9 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths: ["badges/live/**", "imnetia/build/**", ".github/workflows/tests.yml"]
+    paths: ["badges/live/**", ".github/workflows/tests.yml"]
   pull_request:
-    paths: ["badges/live/**", "imnetia/build/**", ".github/workflows/tests.yml"]
+    paths: ["badges/live/**", ".github/workflows/tests.yml"]
 
 permissions:
   contents: read

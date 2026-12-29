@@ -7,11 +7,9 @@ through the workflow `live-badges.yml` when its tests finish or a version is tag
 """
 import json, os, pathlib, re, sys, urllib.error, urllib.request
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "imnetia" / "build"))
-import kit  # noqa: E402  (draws letters as shapes)
+from letters import outline
 
-SORA = str(ROOT / "imnetia" / "build" / "fonts" / "Sora[wght].ttf")
+SORA = str(pathlib.Path(__file__).parent / "fonts" / "Sora[wght].ttf")
 PARAGON, NOCTURNE, GLADE = ("#a861f2", "#e33bb3"), ("#4d85fd", "#a861f2"), ("#24a65a", "#1ba09a")
 EMBER, NEUTRAL = ("#f04254", "#e33bb3"), ("#d8d6dc", "#9f9cab")
 REPOS = {"imnetia": NOCTURNE, "wondertone": PARAGON, "x": NEUTRAL, "glitter": PARAGON}
@@ -49,8 +47,8 @@ def tests(runs):
 
 
 def badge(quiet, loud, duet):
-    a, end = kit.outline(quiet, SORA, 24, 47, 36.2, wght=400)[:2]
-    b, wb = kit.outline(loud, SORA, 24, 0, 36.2, wght=600)[:2]
+    a, end = outline(quiet, SORA, 24, 47, 36.2, 400)
+    b, wb = outline(loud, SORA, 24, 0, 36.2, 600)
     x = end + 10
     w = round(x + wb + 22)
     label = f"{quiet} {loud}"
