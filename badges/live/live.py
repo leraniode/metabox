@@ -1,9 +1,9 @@
-"""Badges that change by themselves: each repo's version and whether its tests pass.
+"""Badges that change by themselves: a repo's version and whether its tests pass.
 
-    python3 badges/live/live.py out/      # needs fonttools; GITHUB_TOKEN is optional
+    python3 badges/live/live.py imnetia out/      # needs fonttools; GITHUB_TOKEN is optional
 
-It asks GitHub, draws one SVG for each answer, and writes them to a folder. The workflow
-`live-badges.yml` runs it every hour and keeps the result on the `live` branch.
+It asks GitHub, draws one SVG for each answer, and writes them to a folder. A repo runs it
+through the workflow `live-badges.yml` when its tests finish or a version is tagged.
 """
 import json, os, pathlib, re, sys, urllib.error, urllib.request
 
@@ -65,18 +65,19 @@ def badge(quiet, loud, duet):
             f'<path transform="translate({x:.2f} 0)" d="{b}" fill="{LOUD}"/></g></svg>\n')
 
 
-def main(out):
-    out = pathlib.Path(out)
-    out.mkdir(parents=True, exist_ok=True)
-    for repo, duet in REPOS.items():
-        tags = [t["name"] for t in ask(f"{repo}/tags?per_page=100") or []]
-        version = newest(tags)
-        if version or not tags:  # a repo that only versions its parts has no one version to show
-            (out / f"{repo}-version.svg").write_text(badge("version", version, duet) if version else badge("no release", "yet", duet))
-        state = tests((ask(f"{repo}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10") or {}).get("workflow_runs", []))
-        (out / f"{repo}-tests.svg").write_text(badge("tests", state or "not run", {"passing": GLADE, "failing": EMBER}.get(state, NEUTRAL)))
-        print(repo, version, state)
+def draw(repo, out):
+    duet = REPOS.get(repo, NEUTRAL)
+    tags = [t["name"] for t in ask(f"{repo}/tags?per_page=100") or []]
+    version = newest(tags)
+    if version or not tags:  # a repo that only versions its parts has no one version to show
+        (out / "version.svg").write_text(badge("version", version, duet) if version else badge("no release", "yet", duet))
+    runs = ask(f"{repo}/actions/workflows/ci.yml/runs?branch=main&event=push&status=completed&per_page=10") or {}
+    state = tests(runs.get("workflow_runs", []))
+    (out / "tests.svg").write_text(badge("tests", state or "not run", {"passing": GLADE, "failing": EMBER}.get(state, NEUTRAL)))
+    print(repo, version, state)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    folder = pathlib.Path(sys.argv[2])
+    folder.mkdir(parents=True, exist_ok=True)
+    draw(sys.argv[1], folder)

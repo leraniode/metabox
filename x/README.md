@@ -1,6 +1,6 @@
 # x
 
-![x](png/x-readme-header-3200x800.png)
+![x](png/x-readme-header-3200x1280.png)
 
 The marks for x, shared and experimental packages. It wears a neutral, light grey into grey.
 
@@ -11,7 +11,8 @@ The marks for x, shared and experimental packages. It wears a neutral, light gre
 | Animated mark | [x-mark-animated.svg](svg/x-mark-animated.svg) | Plays once. Shows the finished mark where motion is off |
 | Lockup, swash | [x-lockup-2048.png](png/x-lockup-2048.png) · [x-lockup.svg](svg/x-lockup.svg) | Covers, press, link images |
 | Lockup, swash edge | [x-lockup-edge-2400.png](png/x-lockup-edge-2400.png) · [x-lockup-edge.svg](svg/x-lockup-edge.svg) | Wide, short places |
-| README header | [x-readme-header-3200x800.png](png/x-readme-header-3200x800.png) · [x-readme-header.svg](svg/x-readme-header.svg) | The top of the README |
+| README header | [x-readme-header-3200x1280.png](png/x-readme-header-3200x1280.png) · [source](../readme/x-header.html) | The top of the README |
+| Slim header | [x-readme-header-3200x800.png](png/x-readme-header-3200x800.png) · [x-readme-header.svg](svg/x-readme-header.svg) | Where the large one is too tall |
 
 **How it moves:** One settled stroke. Two loose pieces find where they fit.
 

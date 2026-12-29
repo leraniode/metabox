@@ -1,18 +1,14 @@
 name: Live badges
 
+# Other repos call this one. Each keeps its badges on its own `live` branch, so no shared key is needed.
 on:
-  schedule:
-    - cron: "17 * * * *"
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["badges/live/**", ".github/workflows/live-badges.yml"]
+  workflow_call:
 
 permissions:
   contents: write
 
 concurrency:
-  group: live-badges
+  group: live-badges-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
@@ -20,23 +16,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: leraniode/metabox
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            badges/live
+            imnetia/build
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install fonttools==4.69.1 pytest==9.2.0
-      - run: python -m pytest -q badges/live
-      - run: python badges/live/live.py "$RUNNER_TEMP/live"
+      - run: pip install fonttools==4.69.1
+      - run: python badges/live/live.py "$REPO" "$RUNNER_TEMP/live"
         env:
+          REPO: ${{ github.event.repository.name }}
           GITHUB_TOKEN: ${{ github.token }}
       - name: Keep them on the live branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP/live"
           git init -q -b live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "Drawn every hour by .github/workflows/live-badges.yml on main. Don't edit by hand." > README.md
+          echo "Drawn by leraniode/metabox when the tests finish or a version is tagged. Don't edit by hand." > README.md
           git add -A && git commit -q -m "chore: draw the live badges"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git remote add origin "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git"
           if git fetch -q origin live 2>/dev/null && git diff --quiet FETCH_HEAD HEAD; then
             echo "Nothing changed"
           else

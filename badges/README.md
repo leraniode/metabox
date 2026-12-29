@@ -9,6 +9,7 @@ Small signs for READMEs, 28 px high. Each one opens with a strip of the swash ed
 | ![docs](./docs.svg) | `docs.svg` |
 | ![follow-on-x](./follow-on-x.svg) | `follow-on-x.svg` |
 | ![go](./go.svg) | `go.svg` |
+| ![go-reference](./go-reference.svg) | `go-reference.svg` |
 | ![honest-limits](./honest-limits.svg) | `honest-limits.svg` |
 | ![license-mit](./license-mit.svg) | `license-mit.svg` |
 | ![part-of-leraniode](./part-of-leraniode.svg) | `part-of-leraniode.svg` |
@@ -28,15 +29,35 @@ They only say things that stay true.
 
 ## Live badges
 
-A version and a test result change by themselves, so these are drawn again every hour by [`live.py`](./live/live.py) and kept on the `live` branch. There is no server: the workflow asks GitHub, draws the badge and saves it.
-
-| Badge | File on `live` |
-|---|---|
-| version | `<repo>-version.svg` |
-| tests | `<repo>-tests.svg` |
+A version and a test result change by themselves. Each repo draws its own again when its tests finish on `main` or a version is tagged, and keeps them on its own `live` branch. There is no server and no shared key. [`live.py`](./live/live.py) does the drawing.
 
 ```md
-[![tests](https://raw.githubusercontent.com/leraniode/metabox/live/imnetia-tests.svg)](https://github.com/leraniode/imnetia/actions)
+[![tests](https://raw.githubusercontent.com/leraniode/imnetia/live/tests.svg)](https://github.com/leraniode/imnetia/actions/workflows/ci.yml)
+[![version](https://raw.githubusercontent.com/leraniode/imnetia/live/version.svg)](https://github.com/leraniode/imnetia/releases)
 ```
 
-To add a repo, add its name and duet to `REPOS` in `live.py`. They can be up to about an hour behind.
+GitHub keeps a copy of an image for a few minutes, so a README can be that far behind.
+
+To add a repo whose tests are in a workflow named `CI` (`ci.yml`), give it this file as `.github/workflows/live-badges.yml`, and add its duet to `REPOS` in `live.py`:
+
+```yaml
+name: Live badges
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: [".github/workflows/live-badges.yml"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  badges:
+    uses: leraniode/metabox/.github/workflows/live-badges.yml@main
+```

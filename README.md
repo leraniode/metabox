@@ -1,3 +1,7 @@
+<p align="center">
+    <img src="./readme/metabox-header-3200x1280.png" width="1024" alt="metabox, by Leraniode. Every image Leraniode shows in public." />
+</p>
+
 # Leraniode metabox
 
 > Every image Leraniode shows in public lives here.
@@ -30,7 +34,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 | [templates](./templates/) | Layouts for documents and artwork |
 | [social](./social/) | Profile images for X (`x/`), and link previews for each repo (`github/`) |
 | [press](./press/) | For people writing about Leraniode: descriptions, facts and a zip of the logos |
-| [readme](./readme/) | The footer for READMEs, and a divider |
+| [readme](./readme/) | The footer for READMEs, a divider, the headers for Glitter and metabox, and the source of every README header |
 | [badges](./badges/) | Badges for READMEs |
 
 ## License
@@ -40,3 +44,10 @@ Creative Commons Attribution-NonCommercial-NoDerivatives. See [LICENSE](./LICENS
 ---
 
 [![part of leraniode](./badges/part-of-leraniode.svg)](https://github.com/leraniode)
+
+<p align="center">
+    <br/>
+    <a href="https://github.com/leraniode">
+        <img src="./readme/leraniode-footer-3200x560.png" width="1024" alt="Leraniode, deliberate edge of software" />
+    </a>
+</p>
