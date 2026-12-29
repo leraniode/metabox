@@ -1,4 +1,4 @@
-![Leraniode Imnetia](https://raw.githubusercontent.com/leraniode/metabox/main/imnetia/png/imnetia-readme-header-3200x800.png)
+![Imnetia v0.1](https://raw.githubusercontent.com/leraniode/metabox/main/imnetia/releases/v0.1.png)
 
 # Imnetia v0.1
 

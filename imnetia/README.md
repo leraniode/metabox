@@ -16,3 +16,11 @@ Imnetia's assets for v0.1, in the Nocturne duet (indigo `#4d85fd` + violet `#a86
 | 7 | Sting | made in Motion; MP4 not exported yet | 7.5 s, 16:9 (Motion) | X, the start of the video. |
 | 8 | Announcement video | made in Motion; MP4 not exported yet | 16 s, 16:9 (Motion) | X launch post. |
 | 9 | Release notes | [notes/release-notes-v0.1.md](notes/release-notes-v0.1.md) | Markdown | GitHub release for v0.1.0. |
+
+## Releases
+
+Covers for GitHub releases, 1600×900, made from [the release template](../templates/artwork/release.html). To make the next one, copy the newest HTML, change the version and the line, and take a 1600×900 screenshot.
+
+| Version | Cover | Source | Line |
+|---|---|---|---|
+| v0.1 | [v0.1.png](releases/v0.1.png) | [v0.1.html](releases/v0.1.html) | Answers you can trace, from a 2 MB binary. |
