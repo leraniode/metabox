@@ -12,6 +12,5 @@ The marks for Onix, the runner. It wears Nocturne, indigo into violet.
 | Lockup, swash | [onix-lockup-2048.png](png/onix-lockup-2048.png) · [onix-lockup.svg](svg/onix-lockup.svg) | Covers, press, link images |
 | Lockup, swash edge | [onix-lockup-edge-2400.png](png/onix-lockup-edge-2400.png) · [onix-lockup-edge.svg](svg/onix-lockup-edge.svg) | Wide, short places |
 | README header | [onix-readme-header-3200x1280.png](png/onix-readme-header-3200x1280.png) · [source](../readme/onix-header.html) | The top of the README |
-| Slim header | [onix-readme-header-3200x800.png](png/onix-readme-header-3200x800.png) · [onix-readme-header.svg](svg/onix-readme-header.svg) | Where the large one is too tall |
 
 **How it moves:** Two lines run at each other and lock.

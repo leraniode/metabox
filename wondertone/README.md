@@ -13,7 +13,6 @@ The marks for Wondertone, for colour. It wears Paragon, violet into pink.
 | Lockup, swash | [wondertone-lockup-2048.png](png/wondertone-lockup-2048.png) · [wondertone-lockup.svg](svg/wondertone-lockup.svg) | Covers, press, link images |
 | Lockup, swash edge | [wondertone-lockup-edge-2400.png](png/wondertone-lockup-edge-2400.png) · [wondertone-lockup-edge.svg](svg/wondertone-lockup-edge.svg) | Wide, short places |
 | README header | [wondertone-readme-header-3200x1280.png](png/wondertone-readme-header-3200x1280.png) · [source](../readme/wondertone-header.html) | The top of the README |
-| Slim header | [wondertone-readme-header-3200x800.png](png/wondertone-readme-header-3200x800.png) · [wondertone-readme-header.svg](svg/wondertone-readme-header.svg) | Where the large one is too tall |
 
 **How it moves:** The page is ruled, and the tones step across it.
 

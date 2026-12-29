@@ -12,7 +12,6 @@ The marks for Alolyte, for composing motion. It wears Tide, cyan into blue.
 | Lockup, swash | [alolyte-lockup-2048.png](png/alolyte-lockup-2048.png) · [alolyte-lockup.svg](svg/alolyte-lockup.svg) | Covers, press, link images |
 | Lockup, swash edge | [alolyte-lockup-edge-2400.png](png/alolyte-lockup-edge-2400.png) · [alolyte-lockup-edge.svg](svg/alolyte-lockup-edge.svg) | Wide, short places |
 | README header | [alolyte-readme-header-3200x1280.png](png/alolyte-readme-header-3200x1280.png) · [source](../readme/alolyte-header.html) | The top of the README |
-| Slim header | [alolyte-readme-header-3200x800.png](png/alolyte-readme-header-3200x800.png) · [alolyte-readme-header.svg](svg/alolyte-readme-header.svg) | Where the large one is too tall |
 
 **How it moves:** A point moves and makes a line. The line moves and makes a shape.
 

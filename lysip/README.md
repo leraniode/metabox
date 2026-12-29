@@ -12,6 +12,5 @@ The marks for Lysip, for building protocols. It wears Current, blue into indigo.
 | Lockup, swash | [lysip-lockup-2048.png](png/lysip-lockup-2048.png) · [lysip-lockup.svg](svg/lysip-lockup.svg) | Covers, press, link images |
 | Lockup, swash edge | [lysip-lockup-edge-2400.png](png/lysip-lockup-edge-2400.png) · [lysip-lockup-edge.svg](svg/lysip-lockup-edge.svg) | Wide, short places |
 | README header | [lysip-readme-header-3200x1280.png](png/lysip-readme-header-3200x1280.png) · [source](../readme/lysip-header.html) | The top of the README |
-| Slim header | [lysip-readme-header-3200x800.png](png/lysip-readme-header-3200x800.png) · [lysip-readme-header.svg](svg/lysip-readme-header.svg) | Where the large one is too tall |
 
 **How it moves:** The sail fills from its mast, and the message leaves under it.
