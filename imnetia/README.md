@@ -1,6 +1,6 @@
 # Imnetia — release kit
 
-Imnetia's assets for v0.1, in the Nocturne duet (indigo `#4d85fd` + violet `#a861f2`). Every file is built from `build/` and checked by `tests/` (`python3 -m pytest tests`). How to place and size the mark: [notes/mark-usage.md](notes/mark-usage.md).
+Imnetia's assets for v0.1, in the Nocturne duet (indigo `#4d85fd` + violet `#a861f2`). How to place and size the mark: [notes/mark-usage.md](notes/mark-usage.md).
 
 | # | Piece | Files | Size | Where it's used |
 |---|---|---|---|---|
