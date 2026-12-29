@@ -12,7 +12,6 @@ The marks for Lythin, the definition language. It wears Glade, green into cyan.
 | Lockup, swash | [lythin-lockup-2048.png](png/lythin-lockup-2048.png) · [lythin-lockup.svg](svg/lythin-lockup.svg) | Covers, press, link images |
 | Lockup, swash edge | [lythin-lockup-edge-2400.png](png/lythin-lockup-edge-2400.png) · [lythin-lockup-edge.svg](svg/lythin-lockup-edge.svg) | Wide, short places |
 | README header | [lythin-readme-header-3200x1280.png](png/lythin-readme-header-3200x1280.png) · [source](../readme/lythin-header.html) | The top of the README |
-| Slim header | [lythin-readme-header-3200x800.png](png/lythin-readme-header-3200x800.png) · [lythin-readme-header.svg](svg/lythin-readme-header.svg) | Where the large one is too tall |
 
 **How it moves:** The slash lands first, then the two curves close around it.
 

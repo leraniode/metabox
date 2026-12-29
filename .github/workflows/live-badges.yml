@@ -22,7 +22,6 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             badges/live
-            imnetia/build
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
