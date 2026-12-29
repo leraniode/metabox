@@ -18,6 +18,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 | [lythin](./lythin/) | |
 | [lysip](./lysip/) | |
 | [alolyte](./alolyte/) | |
+| [loafini](./loafini/) | |
 | [anemode](./anemode/) | |
 | [onix](./onix/) | |
 | [wondertone](./wondertone/) | Also has a small-size mark, and release covers |
