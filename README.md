@@ -27,19 +27,19 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 
 | Folder | What's inside |
 |---|---|
-| [logo](./logo/) | The mark, the square tile, and the avatar for profiles (`avatar.png`, 1024×1024). `lockups/` has the mark with the word, and the word alone. `fonts/` has the word as a font: only the letters in "leraniode" and an x. `animated/` has the moving marks, including the mark dissolving into the word and back. `icons/` has the favicon and app icons |
+| [logo](./logo/) | The mark, the square tile, and two avatars: `avatar.png` for round profiles, such as X, and `avatar-square.png` for square ones, such as a GitHub organisation. Both are 1024×1024. `lockups/` has the mark with the word, and the word alone. `fonts/` has the word as a font: only the letters in "leraniode" and an x. `animated/` has the moving marks, including the mark dissolving into the word and back. `icons/` has the favicon and app icons |
 | [images](./images/) | The name on the swash, ready to place |
 | [swash](./swash/) | The background: the code that draws it, and stills in every duet |
 | [canvas](./canvas/) | The swash as a whole surface: the code, and stills in every duet, full and quiet |
 | [templates](./templates/) | Layouts for documents and artwork |
 | [social](./social/) | Profile images for X (`x/`), and link previews for each repo (`github/`) |
 | [press](./press/) | For people writing about Leraniode: descriptions, facts and a zip of the logos |
-| [readme](./readme/) | The footer for READMEs, a divider, the headers for Glitter and metabox, and the source of every README header |
+| [readme](./readme/) | The footer for READMEs, a divider, the headers for Glitter, metabox and Underlight, and the source of every README header |
 | [badges](./badges/) | Badges for READMEs |
 
 ## License
 
-Creative Commons Attribution-NonCommercial-NoDerivatives. See [LICENSE](./LICENSE).
+The images are [CC BY-NC-ND 4.0](./LICENSE): share them as they are, with credit, not changed and not sold. Code is MIT, and the font keeps its own licence. [LICENSES.md](./LICENSES.md) says which is which.
 
 ---
 
