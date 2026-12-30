@@ -10,7 +10,7 @@ Imnetia's assets for v0.1, in the Nocturne duet (indigo `#4d85fd` + violet `#a86
 | 3b | Lockup, swash edge | [svg/imnetia-lockup-edge.svg](svg/imnetia-lockup-edge.svg) · [png/imnetia-lockup-edge-2400.png](png/imnetia-lockup-edge-2400.png) | 2400×900 | Wide, short places. |
 | 3c | Logo | [svg/imnetia-logo.svg](svg/imnetia-logo.svg) · [png/imnetia-logo-1024.png](png/imnetia-logo-1024.png) | 1024×1024 | The mark on its square tile. |
 | 4 | README header | [png/imnetia-readme-header-3200x1280.png](png/imnetia-readme-header-3200x1280.png) · [source](../readme/imnetia-header.html) | 1600×640 (@2× 3200×1280) | Top of `leraniode/imnetia`'s README. Snippet: [notes/readme-snippet.md](notes/readme-snippet.md). |
-| 5 | Repo social preview | [svg/imnetia-social-1280x640.svg](svg/imnetia-social-1280x640.svg) · [png/imnetia-social-1280x640.png](png/imnetia-social-1280x640.png) | 1280×640, under 1 MB | GitHub → repo Settings → General → Social preview. |
+| 5 | Repo social preview | [imnetia-1280x640.png](../social/github/imnetia-1280x640.png) | 1280×640, under 1 MB | GitHub → repo Settings → General → Social preview. |
 | 6 | Announcement card | [svg/imnetia-v0.1-card.svg](svg/imnetia-v0.1-card.svg) · [png/imnetia-v0.1-card-1600x900.png](png/imnetia-v0.1-card-1600x900.png) | 1600×900 | X post image. Words: [notes/copy.md](notes/copy.md). |
 | 7 | Sting | made in Motion; MP4 not exported yet | 7.5 s, 16:9 (Motion) | X, the start of the video. |
 | 8 | Announcement video | made in Motion; MP4 not exported yet | 16 s, 16:9 (Motion) | X launch post. |
