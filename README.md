@@ -34,7 +34,7 @@ Each product has its own folder with the same set inside: the mark, the logo, th
 | [swash](./swash/) | The background: the code that draws it, and stills in every duet |
 | [canvas](./canvas/) | The swash as a whole surface: the code, and stills in every duet, full and quiet |
 | [templates](./templates/) | Layouts for documents and artwork |
-| [social](./social/) | Profile images for X (`x/`), and link previews for each repo (`github/`) |
+| [social](./social/) | Profile images for X (`x/`), and the picture GitHub shows for each repo (`github/`, 1280×640), made from the README headers by `make.py`. It goes in the repo's Settings, under Social preview |
 | [press](./press/) | For people writing about Leraniode: descriptions, facts and a zip of the logos |
 | [readme](./readme/) | The footer for READMEs, a divider, the headers for Glitter, metabox and Underlight, and the source of every README header |
 | [badges](./badges/) | Badges for READMEs |
