@@ -24,4 +24,5 @@ Covers for GitHub releases, 1600×900, made from [the release template](../templ
 
 | Version | Cover | Source | Line |
 |---|---|---|---|
+| v0.6 | [v0.6.png](releases/v0.6.png) | [v0.6.html](releases/v0.6.html) | Every colour comes back exactly as it went in. |
 | v0.5 | [v0.5.png](releases/v0.5.png) | [v0.5.html](releases/v0.5.html) | Mood in three axes, and every mood within reach. |
