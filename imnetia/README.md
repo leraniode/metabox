@@ -22,4 +22,4 @@ Covers for GitHub releases, 1600×900, made from [the release template](../templ
 
 | Version | Cover | Source | Line |
 |---|---|---|---|
-| v0.1 | [v0.1.png](releases/v0.1.png) | [v0.1.html](releases/v0.1.html) | Answers you can trace, from a 2 MB binary. |
+| v0.1 | [v0.1.png](releases/v0.1.png) | [v0.1.html](releases/v0.1.html) | Build intelligence you can trace, in a 2 MB binary. |
