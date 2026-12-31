@@ -1,17 +1,19 @@
 # Imnetia v0.1 — copy from DominionDev (one sentence per line)
 
+Changed on 2026-12-31: Imnetia is what you build with, and what you build (an ingence) is what answers. The copy used to say that Imnetia itself answers.
+
 Fact 2 and the measurements were corrected on 2026-12-28 against measured results: v0.1 does not reliably say "I don't know".
 
 ## Headline
 
-Answers you can trace, from a 2 MB binary.
+Build intelligence you can trace, in a 2 MB binary.
 
 ## Alternatives
 
-Small, deterministic intelligence in pure Go.
-It shows where every answer came from.
+Build small, deterministic intelligence in pure Go.
+What you build shows where every answer came from.
 
-## Facts true of v0.1
+## Facts true of what you build with v0.1
 
 ### 1
 The same input gives the same answer, bit for bit, on 64-bit and 32-bit machines.
