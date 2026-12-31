@@ -1,0 +1,11 @@
+name: Check pictures
+
+# The rules are in leraniode/underlight. It says which file is wrong, what it found and what it expected.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: leraniode/underlight/.github/workflows/check.yml@main
