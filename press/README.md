@@ -12,7 +12,7 @@ Leraniode makes tools you can see inside: what they do, why they did it, and whe
 
 ## In a paragraph
 
-Leraniode is a software company that started in 2026. It makes tools you can see inside: what they do, why they did it, and where they stop. They are for people who build, design, create and plan, and the first ones are for developers. Wondertone, a colour library, and Imnetia, traceable intelligence for small hardware, are both open source.
+Leraniode is a software company that started in 2026. It makes tools you can see inside: what they do, why they did it, and where they stop. They are for people who build, design, create and plan, and the first ones are for developers. Wondertone, a colour library, and Imnetia, for building traceable intelligence that runs on small hardware, are both open source.
 
 ## Facts
 
@@ -28,8 +28,8 @@ Leraniode is a software company that started in 2026. It makes tools you can see
 
 | | What it is | State, December 2026 |
 |---|---|---|
-| [Wondertone](https://github.com/leraniode/wondertone) | Describe a colour by its light, vibrancy, hue and energy, and get the exact value. A Go library, MIT | v0.4.0, before 1.0 |
-| [Imnetia](https://github.com/leraniode/imnetia) | Deterministic, traceable intelligence for small hardware. Every answer names the knowledge behind it. Written in Go, MIT | Experimental, no release yet |
+| [Wondertone](https://github.com/leraniode/wondertone) | Describe a colour by its light, vibrancy, hue and energy, and get the exact value. A Go library, MIT | v0.5.0, before 1.0 |
+| [Imnetia](https://github.com/leraniode/imnetia) | Build deterministic, traceable intelligence for small hardware. What you build is called an ingence, and every answer it gives names the knowledge behind it. Written in Go, MIT | v0.1.0, experimental |
 
 ## See them work
 
@@ -41,10 +41,10 @@ Real output, not mock-ups.
 spark := tone.New(tone.Light(75), tone.Vibrancy(80), tone.Hue(30), tone.Energy(0.9))
 
 spark.Hex()              // #e89385
-spark.DerivedMoodValue() // playful
+spark.DerivedMoodValue() // warm
 ```
 
-**Imnetia**, answering from its Go errors example. The last line is the piece of knowledge the answer came from.
+**An ingence built with Imnetia**, answering about errors in Go. It is the example in Imnetia's repository. The last line is the piece of knowledge the answer came from.
 
 ```
 $ go run ./examples/go_errors "how do I recover from a panic"
