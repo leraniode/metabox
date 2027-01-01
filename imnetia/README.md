@@ -18,8 +18,8 @@ Imnetia's assets for v0.1, in the Nocturne duet (indigo `#4d85fd` + violet `#a86
 
 ## Releases
 
-Covers for GitHub releases, 1600×900, made from [the release template](../templates/artwork/release.html). To make the next one, copy the newest HTML, change the version and the line, and take a 1600×900 screenshot.
+Covers for GitHub releases, 1600×900, and a square one for posts. [Underlight](https://github.com/leraniode/underlight) makes them, with the version cut out of film. For the next one, run its "Make a set" workflow, or `npm run make -- imnetia --recipe release --version v1.0 --line "What changed." --to ../metabox/imnetia`.
 
-| Version | Cover | Source | Line |
+| Version | Cover | Square | Line |
 |---|---|---|---|
-| v0.1 | [v0.1.png](releases/v0.1.png) | [v0.1.html](releases/v0.1.html) | Build intelligence you can trace, in a 2 MB binary. |
+| v0.1 | [v0.1.png](releases/v0.1.png) | [v0.1-square.png](releases/v0.1-square.png) | Build intelligence you can trace, in a 2 MB binary. |
