@@ -18,7 +18,6 @@ Text sits straight on the surface. No boxes, cards or windows around it.
 
 | | Size | Use it for |
 |---|---|---|
-| [release](artwork/release.html) | 1600×900 | A new version. The mark, cut out of the canvas |
 | [statement](artwork/statement.html) | 1600×900 | One sentence |
 | [number](artwork/number.html) | 1600×900 | One figure, cut out of the canvas |
 | [code](artwork/code.html) | 1600×900 | A short piece of code with one line lit |

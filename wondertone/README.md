@@ -20,9 +20,9 @@ Below 48 px, use `wondertone-mark-small`: it has fewer, thicker stripes.
 
 ## Releases
 
-Covers for GitHub releases, 1600×900, made from [the release template](../templates/artwork/release.html). To make the next one, copy the newest HTML, change the version and the line, and take a 1600×900 screenshot.
+Covers for GitHub releases, 1600×900, and a square one for posts. [Underlight](https://github.com/leraniode/underlight) makes them, with the version cut out of film. For the next one, run its "Make a set" workflow, or `npm run make -- wondertone --recipe release --version v1.0 --line "What changed." --to ../metabox/wondertone`.
 
-| Version | Cover | Source | Line |
+| Version | Cover | Square | Line |
 |---|---|---|---|
-| v0.6 | [v0.6.png](releases/v0.6.png) | [v0.6.html](releases/v0.6.html) | Every colour comes back exactly as it went in. |
-| v0.5 | [v0.5.png](releases/v0.5.png) | [v0.5.html](releases/v0.5.html) | Mood in three axes, and every mood within reach. |
+| v0.6 | [v0.6.png](releases/v0.6.png) | [v0.6-square.png](releases/v0.6-square.png) | Every colour comes back exactly as it went in. |
+| v0.5 | [v0.5.png](releases/v0.5.png) | [v0.5-square.png](releases/v0.5-square.png) | Mood in three axes, and every mood within reach. |
